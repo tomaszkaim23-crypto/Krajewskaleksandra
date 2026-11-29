@@ -467,7 +467,6 @@ const QUESTIONS = [
     ["skin",     "Kondycję skóry – blask, pory, przebarwienia"],
     ["firm",     "Jędrność i napięcie skóry, pierwsze oznaki starzenia"],
     ["eyes",     "Cienie i zmęczone spojrzenie"],
-    ["wrinkles", "Zmarszczki mimiczne – czoło, lwia zmarszczka, kurze łapki"],
     ["contour",  "Owal twarzy, policzki, linia żuchwy"],
     ["fat",      "Miejscowy tłuszczyk – podbródek, boczki, brzuch"],
     ["hair",     "Wypadanie lub przerzedzenie włosów"],
@@ -502,8 +501,6 @@ function recommend(a) {
       return { title: "Terapia wypadania włosów", price: "od 550 zł", why: "wzmacnia cebulki i wspiera porost włosów – osoczem z Twojej krwi lub kuracją peptydową. Przy nasilonym wypadaniu warto też wykonać badania u lekarza." };
     case "fat":
       return { title: "Lipoliza iniekcyjna", price: "350 zł / ampułka", why: "rozpuszcza komórki tłuszczowe w wybranym miejscu, np. pod brodą czy na boczkach – to sposób na oporne zgrubienia, a nie na odchudzanie. Liczbę ampułek dobierzemy na konsultacji." };
-    case "wrinkles":
-      return { title: "Konsultacja z Beauty Planem", price: "250 zł · 45 min", why: "przy zmarszczkach mimicznych najważniejszy jest dobór metody do Twojej anatomii i mimiki – na konsultacji ułożymy plan krok po kroku." };
     default:
       return { title: "Bezpłatna konsultacja online", price: "0 zł · 15 min", why: "porozmawiamy o tym, co chcesz zmienić, a ja podpowiem, od czego zacząć – bez zobowiązań." };
   }
