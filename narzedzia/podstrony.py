@@ -480,8 +480,23 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:.85rem;border-top:1px so
 """
 
 
+def articles():
+    """Artykuły z poradnika (jeśli generator poradnika istnieje)."""
+    try:
+        import poradnik
+        return poradnik.ARTICLES
+    except ImportError:
+        return []
+
+
 def render(page):
     url = f"{SITE}/{page['slug']}"
+    guides = [a for a in articles() if page["slug"] in a["related"]]
+    guides_html = (
+        "<h2>Z poradnika</h2>\n    <ul class=\"others\">"
+        + "".join(f'<li><a href="poradnik/{a["slug"]}">{E(a["title"].split(" – ")[0])}</a></li>' for a in guides)
+        + "</ul>"
+    ) if guides else ""
     sections = "\n".join(
         f"<h2>{E(h)}</h2>\n" + "\n".join(render_block(k, c) for k, c in blocks)
         for h, blocks in page["sections"]
@@ -567,6 +582,7 @@ def render(page):
     </section>
     <h2>Najczęstsze pytania</h2>
     {faq}
+    {guides_html}
   </article>
   <div class="cta">
     <h2>Umów się na konsultację</h2>
@@ -605,7 +621,11 @@ def main():
     for page in PAGES:
         (ROOT / f"{page['slug']}.html").write_text(render(page), encoding="utf-8")
         print("zapisano", page["slug"] + ".html")
-    urls = "\n".join(f"<url><loc>{SITE}/{p['slug']}</loc></url>" for p in PAGES)
+    urls = "\n".join(
+        [f"<url><loc>{SITE}/{p['slug']}</loc></url>" for p in PAGES]
+        + [f"<url><loc>{SITE}/poradnik/</loc></url>"] * bool(articles())
+        + [f"<url><loc>{SITE}/poradnik/{a['slug']}</loc><lastmod>{a['date']}</lastmod></url>" for a in articles()]
+    )
     (ROOT / "sitemap-strony.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
         encoding="utf-8",

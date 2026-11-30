@@ -22,3 +22,6 @@ Folder `bot/` zawiera bota, przez którego Ola publikuje wpisy w sekcji **Efekty
 
 ## Podstrony zabiegów
 Strony `modelowanie-ust-krakow`, `dermapen-krakow`, `stymulator-tkankowy-krakow` i `wampirzy-lifting-krakow` są generowane skryptem `narzedzia/podstrony.py`. Teksty i ceny zmieniasz w tym skrypcie, a potem uruchamiasz `python3 narzedzia/podstrony.py` (albo prosisz o to Claude'a). Skrypt aktualizuje też `sitemap-strony.xml`. Mapę z wpisami (`sitemap.xml`) aktualizuje bot.
+
+## Poradnik i llms.txt
+Artykuły w `poradnik/` generuje `narzedzia/poradnik.py` (teksty w liście `ARTICLES`). Uruchom `python3 narzedzia/poradnik.py` – zapisze artykuły, odświeży podstrony zabiegów (sekcja „Z poradnika”) i `sitemap-strony.xml`. Plik `llms.txt` to opis gabinetu dla czatów AI (ChatGPT itp.) – przy zmianie cen warto go zaktualizować.

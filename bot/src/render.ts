@@ -142,6 +142,8 @@ export function renderListPage(entries: PostEntry[], siteUrl: string): string {
   <span class="eyebrow">Prosto z gabinetu</span>
   <h1>Efekty zabiegów</h1>
   <p class="lead">Wybrane zabiegi z mojego gabinetu w Krakowie – na czym polegały i dla kogo się sprawdzą.</p>
+  <p>Każdy wpis to prawdziwy zabieg wykonany przeze mnie: modelowanie ust, wolumetria twarzy, Dermapen, stymulatory tkankowe, wampirzy lifting (osocze i fibryna), lipoliza iniekcyjna czy terapie wypadania włosów. Opisuję, z jakim problemem przyszła klientka, jak wyglądał zabieg i jaki był efekt. Zdjęcia publikuję wyłącznie za zgodą klientek.</p>
+  <p>Stawiam na naturalne, harmonijne efekty – bez przerysowania. Jeśli zastanawiasz się, czy podobny zabieg będzie dobry dla Ciebie, zacznij od <a href="https://booksy.com/pl-pl/dl/show-business/313287" target="_blank" rel="noopener">bezpłatnej konsultacji online</a> albo przeczytaj <a href="../poradnik/">poradnik</a>.</p>
   ${entries.length ? `<div class="grid">${cards}</div>` : `<p>Wkrótce pojawią się tu pierwsze wpisy.</p>`}
 </main>
 ${FOOT}`;
